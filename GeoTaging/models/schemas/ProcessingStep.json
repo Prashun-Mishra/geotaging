@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProcessingStep",
+  "description": "Schema for a processing step in the medicinal herb supply chain",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the processing step"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time when processing occurred"
+    },
+    "processorId": {
+      "type": "string",
+      "description": "Identifier for the processor/facility"
+    },
+    "processorInfo": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the processing facility"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "description": "Latitude coordinate"
+            },
+            "longitude": {
+              "type": "number",
+              "description": "Longitude coordinate"
+            },
+            "address": {
+              "type": "string",
+              "description": "Physical address of the facility"
+            }
+          },
+          "required": ["latitude", "longitude"],
+          "description": "Geographic location of the processing facility"
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of certifications held by the processor"
+        }
+      },
+      "required": ["name", "location"],
+      "description": "Information about the processing facility"
+    },
+    "inputBatchIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "References to input batches used in this processing step"
+    },
+    "outputBatchId": {
+      "type": "string",
+      "description": "Identifier for the resulting batch after processing"
+    },
+    "processType": {
+      "type": "string",
+      "description": "Type of processing (e.g., drying, extraction, packaging)"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Specific processing parameters",
+      "additionalProperties": true
+    },
+    "operator": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the operator"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person responsible for the processing step"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the operator in the processing facility"
+        }
+      },
+      "required": ["id", "name"],
+      "description": "Person responsible for the processing step"
+    },
+    "qualityChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "checkType": {
+            "type": "string",
+            "description": "Type of quality check performed"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the check was performed"
+          },
+          "result": {
+            "type": "string",
+            "description": "Result of the quality check"
+          },
+          "performedBy": {
+            "type": "string",
+            "description": "Person who performed the check"
+          }
+        },
+        "required": ["checkType", "timestamp", "result"]
+      },
+      "description": "Quality checks performed during processing"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the image"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to access the image"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the image was taken"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of what the image shows"
+          }
+        },
+        "required": ["id", "url"]
+      },
+      "description": "Images documenting the processing step"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional information about the processing step"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the processing step record"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was last updated"
+    }
+  },
+  "required": ["id", "timestamp", "processorId", "inputBatchIds", "outputBatchId", "processType", "version", "createdAt"]
+}

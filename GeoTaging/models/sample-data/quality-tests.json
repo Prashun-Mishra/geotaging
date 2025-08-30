@@ -1,0 +1,262 @@
+[
+  {
+    "id": "test-2023-05-28-001",
+    "timestamp": "2023-05-28T09:00:00+05:30",
+    "batchId": "batch-proc-003",
+    "labId": "lab-001",
+    "labInfo": {
+      "name": "Quality Assurance Laboratories",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "address": "456 Science Park, Delhi, India"
+      },
+      "certifications": ["NABL", "ISO17025"]
+    },
+    "testType": "chemical analysis",
+    "parameters": {
+      "method": "HPLC",
+      "equipmentId": "hplc-002",
+      "columnType": "C18",
+      "mobilePhasePH": 7.2,
+      "detectionWavelength": 230
+    },
+    "results": [
+      {
+        "parameter": "Withanolide content",
+        "value": 4.2,
+        "unit": "%",
+        "referenceRange": {
+          "min": 3.0,
+          "max": null,
+          "description": "Minimum 3.0% withanolides"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Heavy metals",
+        "value": 0.05,
+        "unit": "ppm",
+        "referenceRange": {
+          "min": null,
+          "max": 0.3,
+          "description": "Maximum 0.3 ppm"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Alkaloids",
+        "value": 0.35,
+        "unit": "%",
+        "referenceRange": {
+          "min": 0.2,
+          "max": null,
+          "description": "Minimum 0.2% alkaloids"
+        },
+        "status": "pass"
+      }
+    ],
+    "status": "pass",
+    "certifications": ["USP", "IP"],
+    "analyst": {
+      "id": "an-201",
+      "name": "Dr. Priya Singh",
+      "qualification": "Ph.D. Analytical Chemistry"
+    },
+    "attachments": [
+      {
+        "id": "att-001",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-28-001-report.pdf",
+        "type": "report",
+        "description": "Full analytical report"
+      },
+      {
+        "id": "att-002",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-28-001-chromatogram.pdf",
+        "type": "chromatogram",
+        "description": "HPLC chromatogram"
+      }
+    ],
+    "notes": "Meets all quality specifications. Sample showed higher than average withanolide content.",
+    "version": 1,
+    "createdAt": "2023-05-28T09:30:00+05:30",
+    "updatedAt": "2023-05-28T14:00:00+05:30"
+  },
+  {
+    "id": "test-2023-05-29-001",
+    "timestamp": "2023-05-29T10:30:00+05:30",
+    "batchId": "batch-proc-003",
+    "labId": "lab-001",
+    "labInfo": {
+      "name": "Quality Assurance Laboratories",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "address": "456 Science Park, Delhi, India"
+      },
+      "certifications": ["NABL", "ISO17025"]
+    },
+    "testType": "microbial testing",
+    "parameters": {
+      "method": "Plate count",
+      "incubationTemperature": 35,
+      "incubationTime": 48,
+      "dilutionFactor": 10,
+      "mediaType": "Soybean Casein Digest Agar"
+    },
+    "results": [
+      {
+        "parameter": "Total aerobic count",
+        "value": 1000,
+        "unit": "cfu/g",
+        "referenceRange": {
+          "min": null,
+          "max": 10000,
+          "description": "Maximum 10,000 cfu/g"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "E. coli",
+        "value": 0,
+        "unit": "cfu/g",
+        "referenceRange": {
+          "min": null,
+          "max": 0,
+          "description": "Must be absent"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Salmonella",
+        "value": 0,
+        "unit": "cfu/g",
+        "referenceRange": {
+          "min": null,
+          "max": 0,
+          "description": "Must be absent"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Yeast and mold",
+        "value": 50,
+        "unit": "cfu/g",
+        "referenceRange": {
+          "min": null,
+          "max": 1000,
+          "description": "Maximum 1,000 cfu/g"
+        },
+        "status": "pass"
+      }
+    ],
+    "status": "pass",
+    "certifications": ["USP", "IP"],
+    "analyst": {
+      "id": "an-202",
+      "name": "Dr. Rahul Gupta",
+      "qualification": "Ph.D. Microbiology"
+    },
+    "attachments": [
+      {
+        "id": "att-003",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-29-001-report.pdf",
+        "type": "report",
+        "description": "Full microbial analysis report"
+      },
+      {
+        "id": "att-004",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-29-001-plates.jpg",
+        "type": "image",
+        "description": "Culture plates from testing"
+      }
+    ],
+    "notes": "No microbial contamination detected. Sample shows excellent microbial quality.",
+    "version": 1,
+    "createdAt": "2023-05-29T10:45:00+05:30",
+    "updatedAt": "2023-05-29T16:00:00+05:30"
+  },
+  {
+    "id": "test-2023-05-30-001",
+    "timestamp": "2023-05-30T11:15:00+05:30",
+    "batchId": "batch-proc-003",
+    "labId": "lab-001",
+    "labInfo": {
+      "name": "Quality Assurance Laboratories",
+      "location": {
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "address": "456 Science Park, Delhi, India"
+      },
+      "certifications": ["NABL", "ISO17025"]
+    },
+    "testType": "pesticide analysis",
+    "parameters": {
+      "method": "GC-MS",
+      "equipmentId": "gcms-003",
+      "extractionSolvent": "Acetonitrile",
+      "cleanupMethod": "QuEChERS",
+      "detectionLimit": 0.001
+    },
+    "results": [
+      {
+        "parameter": "Organophosphates",
+        "value": 0.01,
+        "unit": "ppm",
+        "referenceRange": {
+          "min": null,
+          "max": 0.1,
+          "description": "Maximum 0.1 ppm"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Organochlorines",
+        "value": 0.005,
+        "unit": "ppm",
+        "referenceRange": {
+          "min": null,
+          "max": 0.05,
+          "description": "Maximum 0.05 ppm"
+        },
+        "status": "pass"
+      },
+      {
+        "parameter": "Pyrethroids",
+        "value": 0.002,
+        "unit": "ppm",
+        "referenceRange": {
+          "min": null,
+          "max": 0.5,
+          "description": "Maximum 0.5 ppm"
+        },
+        "status": "pass"
+      }
+    ],
+    "status": "pass",
+    "certifications": ["USP", "IP"],
+    "analyst": {
+      "id": "an-203",
+      "name": "Dr. Meera Patel",
+      "qualification": "Ph.D. Environmental Chemistry"
+    },
+    "attachments": [
+      {
+        "id": "att-005",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-30-001-report.pdf",
+        "type": "report",
+        "description": "Full pesticide analysis report"
+      },
+      {
+        "id": "att-006",
+        "url": "https://storage.geotaging.org/reports/test-2023-05-30-001-chromatogram.pdf",
+        "type": "chromatogram",
+        "description": "GC-MS chromatogram"
+      }
+    ],
+    "notes": "No significant pesticide residues detected. All values well below regulatory limits.",
+    "version": 1,
+    "createdAt": "2023-05-30T11:30:00+05:30",
+    "updatedAt": "2023-05-30T17:00:00+05:30"
+  }
+]

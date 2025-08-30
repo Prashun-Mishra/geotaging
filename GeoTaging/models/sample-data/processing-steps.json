@@ -1,0 +1,175 @@
+[
+  {
+    "id": "proc-2023-05-20-001",
+    "timestamp": "2023-05-20T10:00:00+05:30",
+    "processorId": "proc-001",
+    "processorInfo": {
+      "name": "Ayurvedic Extracts Ltd.",
+      "location": {
+        "latitude": 28.5355,
+        "longitude": 77.2910,
+        "address": "123 Industrial Area, Delhi, India"
+      },
+      "certifications": ["GMP", "ISO9001", "HACCP"]
+    },
+    "inputBatchIds": ["batch-ash-001", "batch-ash-002"],
+    "outputBatchId": "batch-proc-001",
+    "processType": "drying",
+    "parameters": {
+      "temperature": 45,
+      "duration": 72,
+      "humidity": 30,
+      "method": "controlled temperature chamber",
+      "equipmentId": "dryer-003"
+    },
+    "operator": {
+      "id": "op-101",
+      "name": "Vikram Singh",
+      "role": "Processing Supervisor"
+    },
+    "qualityChecks": [
+      {
+        "parameter": "moisture content",
+        "value": 7.5,
+        "unit": "%",
+        "timestamp": "2023-05-23T09:00:00+05:30",
+        "status": "pass",
+        "checkedBy": "op-105"
+      }
+    ],
+    "images": [
+      {
+        "id": "img-p001",
+        "url": "https://storage.geotaging.org/images/processing/img-p001.jpg",
+        "timestamp": "2023-05-20T10:15:00+05:30",
+        "description": "Raw material before drying"
+      },
+      {
+        "id": "img-p002",
+        "url": "https://storage.geotaging.org/images/processing/img-p002.jpg",
+        "timestamp": "2023-05-23T09:30:00+05:30",
+        "description": "Dried material after process completion"
+      }
+    ],
+    "notes": "Standard drying protocol followed. Batch combined from two collection sources for processing efficiency.",
+    "version": 1,
+    "createdAt": "2023-05-20T10:30:00+05:30",
+    "updatedAt": "2023-05-23T09:45:00+05:30"
+  },
+  {
+    "id": "proc-2023-05-23-001",
+    "timestamp": "2023-05-23T11:15:00+05:30",
+    "processorId": "proc-001",
+    "processorInfo": {
+      "name": "Ayurvedic Extracts Ltd.",
+      "location": {
+        "latitude": 28.5355,
+        "longitude": 77.2910,
+        "address": "123 Industrial Area, Delhi, India"
+      },
+      "certifications": ["GMP", "ISO9001", "HACCP"]
+    },
+    "inputBatchIds": ["batch-proc-001"],
+    "outputBatchId": "batch-proc-002",
+    "processType": "grinding",
+    "parameters": {
+      "duration": 2,
+      "humidity": 40,
+      "method": "pulverizer",
+      "meshSize": "80",
+      "equipmentId": "grinder-002"
+    },
+    "operator": {
+      "id": "op-102",
+      "name": "Anita Sharma",
+      "role": "Processing Technician"
+    },
+    "qualityChecks": [
+      {
+        "parameter": "particle size",
+        "value": 95,
+        "unit": "% < 2mm",
+        "timestamp": "2023-05-23T13:30:00+05:30",
+        "status": "pass",
+        "checkedBy": "op-106"
+      }
+    ],
+    "images": [
+      {
+        "id": "img-p003",
+        "url": "https://storage.geotaging.org/images/processing/img-p003.jpg",
+        "timestamp": "2023-05-23T13:45:00+05:30",
+        "description": "Ground material after processing"
+      }
+    ],
+    "notes": "Uniform particle size achieved. Material passed through 80 mesh sieve.",
+    "version": 1,
+    "createdAt": "2023-05-23T11:30:00+05:30",
+    "updatedAt": "2023-05-23T14:00:00+05:30"
+  },
+  {
+    "id": "proc-2023-05-25-001",
+    "timestamp": "2023-05-25T11:30:00+05:30",
+    "processorId": "proc-001",
+    "processorInfo": {
+      "name": "Ayurvedic Extracts Ltd.",
+      "location": {
+        "latitude": 28.5355,
+        "longitude": 77.2910,
+        "address": "123 Industrial Area, Delhi, India"
+      },
+      "certifications": ["GMP", "ISO9001", "HACCP"]
+    },
+    "inputBatchIds": ["batch-proc-002"],
+    "outputBatchId": "batch-proc-003",
+    "processType": "extraction",
+    "parameters": {
+      "temperature": 80,
+      "duration": 6,
+      "method": "water extraction",
+      "solventRatio": "1:4",
+      "equipmentId": "extractor-005"
+    },
+    "operator": {
+      "id": "op-103",
+      "name": "Deepak Verma",
+      "role": "Extraction Specialist"
+    },
+    "qualityChecks": [
+      {
+        "parameter": "extract yield",
+        "value": 22.5,
+        "unit": "%",
+        "timestamp": "2023-05-25T18:00:00+05:30",
+        "status": "pass",
+        "checkedBy": "op-101"
+      },
+      {
+        "parameter": "appearance",
+        "value": "dark brown liquid",
+        "unit": "",
+        "timestamp": "2023-05-25T18:15:00+05:30",
+        "status": "pass",
+        "checkedBy": "op-101"
+      }
+    ],
+    "images": [
+      {
+        "id": "img-p004",
+        "url": "https://storage.geotaging.org/images/processing/img-p004.jpg",
+        "timestamp": "2023-05-25T12:00:00+05:30",
+        "description": "Extraction process in progress"
+      },
+      {
+        "id": "img-p005",
+        "url": "https://storage.geotaging.org/images/processing/img-p005.jpg",
+        "timestamp": "2023-05-25T18:30:00+05:30",
+        "description": "Final extract after filtration"
+      }
+    ],
+    "notes": "Water extraction method used. Extract filtered through 0.45 micron filter after cooling.",
+    "version": 1,
+    "createdAt": "2023-05-25T11:45:00+05:30",
+    "updatedAt": "2023-05-25T19:00:00+05:30"
+  }
+]

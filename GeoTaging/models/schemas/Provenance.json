@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Provenance",
+  "description": "Schema for tracking the complete history and chain of custody for a batch",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the provenance record"
+    },
+    "batchId": {
+      "type": "string",
+      "description": "Reference to the batch being tracked"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "description": "Unique identifier for the event"
+          },
+          "eventType": {
+            "type": "string",
+            "enum": ["collection", "processing", "testing", "transfer", "packaging", "distribution"],
+            "description": "Type of event"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event occurred"
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "Reference to the resource (CollectionEvent, ProcessingStep, QualityTest) that represents this event"
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number",
+                "description": "Latitude coordinate"
+              },
+              "longitude": {
+                "type": "number",
+                "description": "Longitude coordinate"
+              },
+              "locationName": {
+                "type": "string",
+                "description": "Human-readable name of the location"
+              }
+            },
+            "required": ["latitude", "longitude"],
+            "description": "Geographic location where the event occurred"
+          },
+          "agent": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the agent"
+              },
+              "name": {
+                "type": "string",
+                "description": "Name of the agent (person or organization)"
+              },
+              "role": {
+                "type": "string",
+                "description": "Role of the agent in this event"
+              }
+            },
+            "required": ["id", "name"],
+            "description": "Agent responsible for the event"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief summary of the event"
+          }
+        },
+        "required": ["eventId", "eventType", "timestamp", "resourceId"]
+      },
+      "description": "Ordered list of events in the history of the batch"
+    },
+    "currentStatus": {
+      "type": "string",
+      "description": "Current status of the batch"
+    },
+    "currentLocation": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        },
+        "locationName": {
+          "type": "string",
+          "description": "Human-readable name of the location"
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical address of the current location"
+        }
+      },
+      "required": ["latitude", "longitude"],
+      "description": "Current geographic location of the batch"
+    },
+    "custodian": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the custodian"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the current custodian (person or organization)"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the custodian"
+        },
+        "contactInfo": {
+          "type": "string",
+          "description": "Contact information for the custodian"
+        }
+      },
+      "required": ["id", "name"],
+      "description": "Current custodian of the batch"
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Type of certification"
+          },
+          "issuedBy": {
+            "type": "string",
+            "description": "Organization that issued the certification"
+          },
+          "issuedDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the certification was issued"
+          },
+          "expiryDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the certification expires"
+          },
+          "identifier": {
+            "type": "string",
+            "description": "Unique identifier or certificate number"
+          },
+          "attachmentUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to access the certificate document"
+          }
+        },
+        "required": ["type", "issuedBy", "issuedDate"]
+      },
+      "description": "Certifications or standards met by the batch"
+    },
+    "verificationStatus": {
+      "type": "string",
+      "enum": ["verified", "partially_verified", "unverified"],
+      "description": "Verification status of the provenance information"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the provenance record"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was last updated"
+    }
+  },
+  "required": ["id", "batchId", "events", "currentStatus", "currentLocation", "custodian", "verificationStatus", "version", "createdAt"]
+}

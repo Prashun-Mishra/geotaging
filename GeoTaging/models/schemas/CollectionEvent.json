@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CollectionEvent",
+  "description": "Schema for a collection event of medicinal herbs",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the collection event"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time when collection occurred"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        },
+        "altitude": {
+          "type": "number",
+          "description": "Altitude in meters"
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Accuracy of the GPS reading in meters"
+        },
+        "locationName": {
+          "type": "string",
+          "description": "Human-readable name of the location"
+        }
+      },
+      "required": ["latitude", "longitude"],
+      "description": "Geographic coordinates where collection occurred"
+    },
+    "collector": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the collector"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the collector"
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "Identifier for the collector's organization or cooperative"
+        },
+        "contactInfo": {
+          "type": "string",
+          "description": "Contact information for the collector"
+        }
+      },
+      "required": ["id", "name"],
+      "description": "Information about the person who collected the material"
+    },
+    "herb": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of herb collected (e.g., Ashwagandha)"
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Scientific name of the herb"
+        },
+        "variety": {
+          "type": "string",
+          "description": "Specific variety or cultivar of the herb"
+        },
+        "plantPart": {
+          "type": "string",
+          "description": "Part of the plant collected (e.g., root, leaf, fruit)"
+        }
+      },
+      "required": ["type", "plantPart"],
+      "description": "Information about the herb collected"
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "Numeric value of the quantity"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement (e.g., kg, g)"
+        }
+      },
+      "required": ["value", "unit"],
+      "description": "Amount of herb collected"
+    },
+    "batchId": {
+      "type": "string",
+      "description": "Identifier for the batch of collected material"
+    },
+    "environmentalConditions": {
+      "type": "object",
+      "properties": {
+        "weather": {
+          "type": "string",
+          "description": "Weather conditions during collection"
+        },
+        "temperature": {
+          "type": "number",
+          "description": "Temperature in Celsius during collection"
+        },
+        "humidity": {
+          "type": "number",
+          "description": "Humidity percentage during collection"
+        },
+        "soilCondition": {
+          "type": "string",
+          "description": "Description of soil condition"
+        }
+      },
+      "description": "Environmental conditions during collection"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the image"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to access the image"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the image was taken"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of image (e.g., plant, collection area, close-up)"
+          }
+        },
+        "required": ["id", "url"]
+      },
+      "description": "References to photos taken during collection"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional information about the collection"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the collection event record"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was last updated"
+    }
+  },
+  "required": ["id", "timestamp", "location", "collector", "herb", "quantity", "batchId", "version", "createdAt"]
+}

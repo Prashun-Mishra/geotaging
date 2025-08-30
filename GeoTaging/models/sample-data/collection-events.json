@@ -1,0 +1,185 @@
+[
+  {
+    "id": "col-2023-05-15-001",
+    "timestamp": "2023-05-15T09:30:00+05:30",
+    "location": {
+      "latitude": 32.2432,
+      "longitude": 77.1892,
+      "altitude": 1850,
+      "accuracy": 5,
+      "locationName": "Kullu Valley, Himachal Pradesh"
+    },
+    "collector": {
+      "id": "col-123",
+      "name": "Ramesh Kumar",
+      "organizationId": "org-hhc-001",
+      "contactInfo": "+91 9876543210"
+    },
+    "herb": {
+      "type": "Ashwagandha",
+      "scientificName": "Withania somnifera",
+      "variety": "Nagori",
+      "plantPart": "root"
+    },
+    "quantity": {
+      "value": 12.5,
+      "unit": "kg"
+    },
+    "batchId": "batch-ash-001",
+    "environmentalConditions": {
+      "weather": "Sunny",
+      "temperature": 25,
+      "humidity": 45,
+      "soilType": "Sandy loam",
+      "soilPH": 6.8
+    },
+    "images": [
+      {
+        "id": "img-001",
+        "url": "https://storage.geotaging.org/images/collection/img-001.jpg",
+        "timestamp": "2023-05-15T09:32:15+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2432,
+          "longitude": 77.1892
+        },
+        "description": "Ashwagandha plants before harvesting"
+      },
+      {
+        "id": "img-002",
+        "url": "https://storage.geotaging.org/images/collection/img-002.jpg",
+        "timestamp": "2023-05-15T09:45:30+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2432,
+          "longitude": 77.1892
+        },
+        "description": "Harvested Ashwagandha roots"
+      }
+    ],
+    "notes": "Healthy plants with good root development. Harvested from 3-year-old plants.",
+    "version": 1,
+    "createdAt": "2023-05-15T09:50:00+05:30",
+    "updatedAt": "2023-05-15T09:50:00+05:30"
+  },
+  {
+    "id": "col-2023-05-16-001",
+    "timestamp": "2023-05-16T10:15:00+05:30",
+    "location": {
+      "latitude": 32.2567,
+      "longitude": 77.1943,
+      "altitude": 1830,
+      "accuracy": 4,
+      "locationName": "Kullu Valley, Himachal Pradesh"
+    },
+    "collector": {
+      "id": "col-124",
+      "name": "Sunita Devi",
+      "organizationId": "org-hhc-001",
+      "contactInfo": "+91 9876543211"
+    },
+    "herb": {
+      "type": "Ashwagandha",
+      "scientificName": "Withania somnifera",
+      "variety": "Nagori",
+      "plantPart": "root"
+    },
+    "quantity": {
+      "value": 10.2,
+      "unit": "kg"
+    },
+    "batchId": "batch-ash-002",
+    "environmentalConditions": {
+      "weather": "Partly cloudy",
+      "temperature": 22,
+      "humidity": 50,
+      "soilType": "Sandy loam",
+      "soilPH": 6.5
+    },
+    "images": [
+      {
+        "id": "img-003",
+        "url": "https://storage.geotaging.org/images/collection/img-003.jpg",
+        "timestamp": "2023-05-16T10:20:10+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2567,
+          "longitude": 77.1943
+        },
+        "description": "Ashwagandha field with rocky patches"
+      },
+      {
+        "id": "img-004",
+        "url": "https://storage.geotaging.org/images/collection/img-004.jpg",
+        "timestamp": "2023-05-16T10:35:45+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2567,
+          "longitude": 77.1943
+        },
+        "description": "Harvested Ashwagandha roots"
+      }
+    ],
+    "notes": "Smaller roots due to rocky soil patches in parts of the field.",
+    "version": 1,
+    "createdAt": "2023-05-16T10:40:00+05:30",
+    "updatedAt": "2023-05-16T10:40:00+05:30"
+  },
+  {
+    "id": "col-2023-05-16-002",
+    "timestamp": "2023-05-16T14:30:00+05:30",
+    "location": {
+      "latitude": 32.2611,
+      "longitude": 77.2021,
+      "altitude": 1810,
+      "accuracy": 3,
+      "locationName": "Kullu Valley, Himachal Pradesh"
+    },
+    "collector": {
+      "id": "col-123",
+      "name": "Ramesh Kumar",
+      "organizationId": "org-hhc-001",
+      "contactInfo": "+91 9876543210"
+    },
+    "herb": {
+      "type": "Ashwagandha",
+      "scientificName": "Withania somnifera",
+      "variety": "Nagori",
+      "plantPart": "root"
+    },
+    "quantity": {
+      "value": 15.7,
+      "unit": "kg"
+    },
+    "batchId": "batch-ash-003",
+    "environmentalConditions": {
+      "weather": "Sunny",
+      "temperature": 26,
+      "humidity": 40,
+      "soilType": "Sandy loam",
+      "soilPH": 7.0
+    },
+    "images": [
+      {
+        "id": "img-005",
+        "url": "https://storage.geotaging.org/images/collection/img-005.jpg",
+        "timestamp": "2023-05-16T14:35:20+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2611,
+          "longitude": 77.2021
+        },
+        "description": "Ashwagandha plants before harvesting"
+      },
+      {
+        "id": "img-006",
+        "url": "https://storage.geotaging.org/images/collection/img-006.jpg",
+        "timestamp": "2023-05-16T14:50:15+05:30",
+        "gpsCoordinates": {
+          "latitude": 32.2611,
+          "longitude": 77.2021
+        },
+        "description": "Harvested Ashwagandha roots - excellent quality"
+      }
+    ],
+    "notes": "Excellent quality with large roots. Optimal growing conditions in this field.",
+    "version": 1,
+    "createdAt": "2023-05-16T15:00:00+05:30",
+    "updatedAt": "2023-05-16T15:00:00+05:30"
+  }
+]

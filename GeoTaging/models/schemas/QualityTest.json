@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QualityTest",
+  "description": "Schema for a quality test of medicinal herb batches",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the quality test"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time when testing occurred"
+    },
+    "batchId": {
+      "type": "string",
+      "description": "Reference to the batch being tested"
+    },
+    "labId": {
+      "type": "string",
+      "description": "Identifier for the testing laboratory"
+    },
+    "labInfo": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the testing laboratory"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "description": "Latitude coordinate"
+            },
+            "longitude": {
+              "type": "number",
+              "description": "Longitude coordinate"
+            },
+            "address": {
+              "type": "string",
+              "description": "Physical address of the laboratory"
+            }
+          },
+          "required": ["latitude", "longitude"],
+          "description": "Geographic location of the laboratory"
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of certifications held by the laboratory"
+        }
+      },
+      "required": ["name"],
+      "description": "Information about the testing laboratory"
+    },
+    "testType": {
+      "type": "string",
+      "description": "Type of test performed (e.g., chemical analysis, microbial testing)"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Test parameters and methods used",
+      "additionalProperties": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "Name of the parameter tested"
+          },
+          "value": {
+            "type": ["number", "string"],
+            "description": "Measured value"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit of measurement"
+          },
+          "referenceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": ["number", "null"],
+                "description": "Minimum acceptable value"
+              },
+              "max": {
+                "type": ["number", "null"],
+                "description": "Maximum acceptable value"
+              },
+              "description": {
+                "type": "string",
+                "description": "Textual description of the reference range"
+              }
+            },
+            "description": "Reference range for the parameter"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["normal", "abnormal", "critical", "inconclusive"],
+            "description": "Status of this specific result"
+          }
+        },
+        "required": ["parameter", "value"]
+      },
+      "description": "Test results with units and reference ranges"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["passed", "failed", "pending", "inconclusive"],
+      "description": "Overall status of the test"
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Any certifications or standards applied to the test"
+    },
+    "analyst": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the analyst"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person who performed the test"
+        },
+        "qualification": {
+          "type": "string",
+          "description": "Qualification or role of the analyst"
+        }
+      },
+      "required": ["id", "name"],
+      "description": "Person who performed the test"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the attachment"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to access the attachment"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of attachment (e.g., report, image, certificate)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the attachment"
+          }
+        },
+        "required": ["id", "url", "type"]
+      },
+      "description": "Attachments related to the test (reports, certificates, etc.)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional information about the testing"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the quality test record"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was last updated"
+    }
+  },
+  "required": ["id", "timestamp", "batchId", "labId", "testType", "results", "status", "version", "createdAt"]
+}
