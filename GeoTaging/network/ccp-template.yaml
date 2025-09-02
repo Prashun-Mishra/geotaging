@@ -1,0 +1,37 @@
+---
+name: ${ORG}-geotaging-network
+version: 1.0.0
+client:
+  organization: ${ORG}
+  connection:
+    timeout:
+      peer:
+        endorser: '300'
+
+organizations:
+  ${ORG}:
+    mspid: ${ORG}MSP
+    peers:
+      - peer0.${ORG}.geotaging.org
+    certificateAuthorities:
+      - ca.${ORG}.geotaging.org
+
+peers:
+  peer0.${ORG}.geotaging.org:
+    url: grpcs://localhost:${P0PORT}
+    tlsCACerts:
+      pem: |
+          ${PEERPEM}
+    grpcOptions:
+      ssl-target-name-override: peer0.${ORG}.geotaging.org
+      hostnameOverride: peer0.${ORG}.geotaging.org
+
+certificateAuthorities:
+  ca.${ORG}.geotaging.org:
+    url: https://localhost:${CAPORT}
+    caName: ca-${ORG}
+    tlsCACerts:
+      pem: |
+          ${CAPEM}
+    httpOptions:
+      verify: false

@@ -1,0 +1,210 @@
+Organizations:
+    - &OrdererOrg
+        Name: OrdererOrg
+        ID: OrdererMSP
+        MSPDir: ../crypto-config/ordererOrganizations/geotaging.org/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Writers:
+                Type: Signature
+                Rule: "OR('OrdererMSP.member')"
+            Admins:
+                Type: Signature
+                Rule: "OR('OrdererMSP.admin')"
+        OrdererEndpoints:
+            - orderer.geotaging.org:7050
+
+    - &Collector
+        Name: CollectorMSP
+        ID: CollectorMSP
+        MSPDir: ../crypto-config/peerOrganizations/collector.geotaging.org/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('CollectorMSP.admin', 'CollectorMSP.peer', 'CollectorMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('CollectorMSP.admin', 'CollectorMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('CollectorMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('CollectorMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.collector.geotaging.org
+              Port: 7051
+
+    - &Processor
+        Name: ProcessorMSP
+        ID: ProcessorMSP
+        MSPDir: ../crypto-config/peerOrganizations/processor.geotaging.org/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('ProcessorMSP.admin', 'ProcessorMSP.peer', 'ProcessorMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('ProcessorMSP.admin', 'ProcessorMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('ProcessorMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('ProcessorMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.processor.geotaging.org
+              Port: 9051
+
+    - &Testing
+        Name: TestingMSP
+        ID: TestingMSP
+        MSPDir: ../crypto-config/peerOrganizations/testing.geotaging.org/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('TestingMSP.admin', 'TestingMSP.peer', 'TestingMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('TestingMSP.admin', 'TestingMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('TestingMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('TestingMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.testing.geotaging.org
+              Port: 11051
+
+    - &Regulatory
+        Name: RegulatoryMSP
+        ID: RegulatoryMSP
+        MSPDir: ../crypto-config/peerOrganizations/regulatory.geotaging.org/msp
+        Policies:
+            Readers:
+                Type: Signature
+                Rule: "OR('RegulatoryMSP.admin', 'RegulatoryMSP.peer', 'RegulatoryMSP.client')"
+            Writers:
+                Type: Signature
+                Rule: "OR('RegulatoryMSP.admin', 'RegulatoryMSP.client')"
+            Admins:
+                Type: Signature
+                Rule: "OR('RegulatoryMSP.admin')"
+            Endorsement:
+                Type: Signature
+                Rule: "OR('RegulatoryMSP.peer')"
+        AnchorPeers:
+            - Host: peer0.regulatory.geotaging.org
+              Port: 13051
+
+Capabilities:
+    Channel: &ChannelCapabilities
+        V2_0: true
+    Orderer: &OrdererCapabilities
+        V2_0: true
+    Application: &ApplicationCapabilities
+        V2_0: true
+
+Application: &ApplicationDefaults
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        LifecycleEndorsement:
+            Type: ImplicitMeta
+            Rule: "ANY Endorsement"
+        Endorsement:
+            Type: ImplicitMeta
+            Rule: "ANY Endorsement"
+    Capabilities:
+        <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+    OrdererType: etcdraft
+    Addresses:
+        - orderer.geotaging.org:7050
+    EtcdRaft:
+        Consenters:
+        - Host: orderer.geotaging.org
+          Port: 7050
+          ClientTLSCert: ../crypto-config/ordererOrganizations/geotaging.org/orderers/orderer.geotaging.org/tls/server.crt
+          ServerTLSCert: ../crypto-config/ordererOrganizations/geotaging.org/orderers/orderer.geotaging.org/tls/server.crt
+    BatchTimeout: 2s
+    BatchSize:
+        MaxMessageCount: 10
+        AbsoluteMaxBytes: 99 MB
+        PreferredMaxBytes: 512 KB
+    Organizations:
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        BlockValidation:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+    Capabilities:
+        <<: *ChannelCapabilities
+
+Profiles:
+    GeoTaggingOrdererGenesis:
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrdererDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities:
+                <<: *OrdererCapabilities
+        Consortiums:
+            GeoTaggingConsortium:
+                Organizations:
+                    - *Collector
+                    - *Processor
+                    - *Testing
+                    - *Regulatory
+
+    GeoTaggingChannel:
+        Consortium: GeoTaggingConsortium
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrdererDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities:
+                <<: *OrdererCapabilities
+        Application:
+            <<: *ApplicationDefaults
+            Organizations:
+                - *Collector
+                - *Processor
+                - *Testing
+                - *Regulatory
+            Capabilities:
+                <<: *ApplicationCapabilities

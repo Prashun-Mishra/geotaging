@@ -1,0 +1,8 @@
+{
+  "index": {
+    "fields": ["batchId"]
+  },
+  "ddoc": "indexBatchIdDoc",
+  "name": "indexBatchId",
+  "type": "json"
+}
